@@ -3,9 +3,7 @@ import string
 import nltk
 from nltk.corpus import stopwords
 
-nltk.download("wordnet", download_dir = "./nltk_data")
-nltk.download("punkt_tab", download_dir = "./nltk_data")
-nltk.download("stopwords", download_dir = "./nltk_data")
+# Use the checked-in corpora without writing to the mounted workspace.
 nltk.data.path = ["./nltk_data"]
 
 def clean_text(text):

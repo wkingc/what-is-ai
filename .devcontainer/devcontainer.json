@@ -1,0 +1,19 @@
+{
+  "name": "What is AI?",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "ubuntu",
+  "customizations": {
+    "vscode": {
+      "extensions": ["openai.chatgpt", "quarto.quarto", "ms-python.python", "REditorSupport.r"],
+      "settings": {
+        "python.defaultInterpreterPath": "/home/ubuntu/venv/bin/python",
+        "r.libPaths": ["/home/ubuntu/vscode-r-library"]
+      }
+    }
+  },
+  "postCreateCommand": {
+    "python": "python -m pip install --no-deps --index-url https://download.pytorch.org/whl/cpu -c requirements.txt torch && python -m pip install -r requirements.txt && python -m pip check",
+    "r": "MAKEFLAGS=-j2 Rscript --vanilla .devcontainer/setup.R"
+  },
+  "waitFor": "postCreateCommand"
+}
